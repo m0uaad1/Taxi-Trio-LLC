@@ -1,67 +1,139 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taxi Trio LLC — Rohnert Park, CA</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --red:#e11d2e;     /* primary */
+      --black:#0b0b0b;   /* dark */
+      --bg:#f7f7f7;      /* page bg */
+      --card:#ffffff;    /* cards */
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
-    }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      color: #003366;
-    }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:#1a1a1a}
+    a{color:var(--red);text-decoration:none}
+
+    header{background:linear-gradient(135deg,var(--black),#161616);color:#fff;text-align:center;padding:28px 16px;border-bottom:5px solid var(--red)}
+    header h1{margin:0;font-size:2.4rem;letter-spacing:.5px}
+    header p{margin:6px 0 0;opacity:.95}
+
+    nav{background:#111;text-align:center;padding:12px}
+    nav a{color:#fff;margin:0 14px;font-weight:700}
+    nav a:hover{color:var(--red)}
+
+    /* HERO */
+    .hero{max-width:1100px;margin:22px auto;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;padding:0 14px}
+    .hero img{width:100%;border-radius:14px;border:4px solid var(--red);object-fit:cover}
+    .hero .box{background:var(--card);border-left:6px solid var(--red);border-radius:14px;padding:16px}
+    .badge{display:inline-block;background:#ffe8ea;color:#8a0f19;border:1px solid #ffc9d0;border-radius:999px;padding:6px 10px;margin:6px 6px 0 0;font-size:.9rem}
+
+    .section{max-width:1100px;margin:22px auto;background:var(--card);padding:22px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .section h2{margin:0 0 12px;color:#111}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    ul{margin:0;padding-left:18px;line-height:1.8}
+
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .card{background:#fff4f5;border:1px solid #ffd7dc;border-radius:10px;padding:12px}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+    .gallery img{width:100%;border-radius:10px;border:2px solid var(--red);object-fit:cover;aspect-ratio:4/3}
+
+    .cta{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--red);color:#fff;padding:12px 16px;border-radius:10px;font-weight:800}
+    .btn.secondary{background:#fff;color:#111;border:2px solid #111}
+
+    footer{background:#111;color:#fff;text-align:center;padding:18px;margin-top:26px;border-top:5px solid var(--red)}
+
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <h1>Taxi Trio LLC</h1>
+    <p>Fast, safe & affordable rides — Rohnert Park, CA 94928</p>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#fleet">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+  <!-- HERO -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1572013343866-dfdb9b416810?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Taxi at night">
+    <div class="box">
+      <h2 style="margin:0 0 6px;">Book your ride in seconds.</h2>
+      <p>24/7 taxi dispatch for Sonoma County. Clean vehicles, pro drivers, upfront pricing and text updates.</p>
+      <div>
+        <span class="badge">Online booking</span>
+        <span class="badge">Airport runs</span>
+        <span class="badge">Local & long distance</span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="tel:+14323280330">Call Now: +1 (432) 328-0330</a>
+        <a class="btn secondary" href="mailto:admin@loikuyfdr.shop">Email: admin@loikuyfdr.shop</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2>About Taxi Trio</h2>
+    <div class="two-col">
+      <p>We’re a local, online-first taxi service based in <strong>Rohnert Park, CA</strong>. From quick trips to SFO/OAK/STS airport transfers, our focus is punctuality, safety, and friendly service.</p>
+      <p><strong>Service Area:</strong> Rohnert Park • Cotati • Santa Rosa • Petaluma • Sonoma County and beyond.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <h2>Services</h2>
+    <div class="features">
+      <div class="card"><strong>On-Demand & Pre-Booked</strong><br/>Book instantly or schedule in advance via call or email.</div>
+      <div class="card"><strong>Airport Transfers</strong><br/>SFO, OAK, STS — flight tracking & curbside pickup.</div>
+      <div class="card"><strong>Cashless Payments</strong><br/>Cards & invoices available for business accounts.</div>
+      <div class="card"><strong>Groups & Events</strong><br/>Point-to-point shuttles for concerts, wineries, and parties.</div>
+      <div class="card"><strong>Safety First</strong><br/>Licensed drivers, insured vehicles, GPS tracking.</div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="fleet" class="section">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1593465678160-f99a8371fcf6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="City ride">
+      <img src="https://images.unsplash.com/photo-1630717285906-29364ffacea0?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Driver wheel">
+      <img src="https://images.unsplash.com/photo-1605794978644-f0b340b2785a?q=80&w=1371&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Red car">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2>Contact & Hours</h2>
+    <div class="two-col">
+      <div>
+        <p>📧 <strong>Email:</strong> <a href="mailto:admin@loikuyfdr.shop">admin@loikuyfdr.shop</a></p>
+        <p>📞 <strong>Phone:</strong> <a href="tel:+14323280330">+1 (432) 328-0330</a></p>
+        <p>📍 <strong>Base:</strong> Rohnert Park, CA 94928</p>
+      </div>
+      <div>
+        <p><em>Hours</em></p>
+        <ul>
+          <li>Mon–Sun: 24/7</li>
+          <li>Advance booking recommended for airport rides</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <p>&copy; 2025 Taxi Trio LLC — Rohnert Park, CA</p>
   </footer>
+
 </body>
 </html>
