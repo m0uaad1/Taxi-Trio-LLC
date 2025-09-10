@@ -6,18 +6,31 @@
   <title>Taxi Trio LLC — Rohnert Park, CA</title>
   <style>
     :root{
-      --red:#e11d2e;     /* primary */
-      --black:#0b0b0b;   /* dark */
-      --bg:#f7f7f7;      /* page bg */
-      --card:#ffffff;    /* cards */
+      --red:#e11d2e;     /* primary red */
+      --black:#0b0b0b;   /* deep black  */
+      --bg:#f7f7f7;      /* page bg     */
+      --card:#ffffff;    /* cards       */
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:#1a1a1a}
     a{color:var(--red);text-decoration:none}
 
-    header{background:linear-gradient(135deg,var(--black),#161616);color:#fff;text-align:center;padding:28px 16px;border-bottom:5px solid var(--red)}
+    header{
+      background:linear-gradient(135deg,var(--black),#161616);
+      color:#fff;text-align:center;padding:28px 16px;border-bottom:5px solid var(--red);
+      position:relative;overflow:hidden
+    }
     header h1{margin:0;font-size:2.4rem;letter-spacing:.5px}
     header p{margin:6px 0 0;opacity:.95}
+
+    /* animated corner flare */
+    header:after{
+      content:"";position:absolute;inset:-120px -40px auto auto;width:200px;height:200px;
+      background:radial-gradient(closest-side,rgba(225,29,46,.35),transparent 70%);
+      border-radius:50%; filter:blur(6px); animation:float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,12px)} }
 
     nav{background:#111;text-align:center;padding:12px}
     nav a{color:#fff;margin:0 14px;font-weight:700}
@@ -25,9 +38,22 @@
 
     /* HERO */
     .hero{max-width:1100px;margin:22px auto;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;padding:0 14px}
-    .hero img{width:100%;border-radius:14px;border:4px solid var(--red);object-fit:cover}
-    .hero .box{background:var(--card);border-left:6px solid var(--red);border-radius:14px;padding:16px}
-    .badge{display:inline-block;background:#ffe8ea;color:#8a0f19;border:1px solid #ffc9d0;border-radius:999px;padding:6px 10px;margin:6px 6px 0 0;font-size:.9rem}
+    .hero img{
+      width:100%;border-radius:14px;border:4px solid var(--red);object-fit:cover;
+      animation:pulseGlow 2.6s ease-in-out infinite
+    }
+    @keyframes pulseGlow{
+      0%,100%{box-shadow:0 0 0 0 rgba(225,29,46,.0)}
+      50%    {box-shadow:0 0 0 14px rgba(225,29,46,.15)}
+    }
+    .hero .box{background:var(--card);border-left:6px solid var(--red);border-radius:14px;padding:16px;position:relative}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;background:#ffe8ea;color:#8a0f19;
+      border:1px solid #ffc9d0;border-radius:999px;padding:6px 12px;margin:6px 6px 0 0;font-size:.9rem
+    }
+    /* driving taxi emoji wiggle */
+    .badge.taxi{animation:drive 2.4s ease-in-out infinite}
+    @keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 
     .section{max-width:1100px;margin:22px auto;background:var(--card);padding:22px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
     .section h2{margin:0 0 12px;color:#111}
@@ -35,17 +61,38 @@
     ul{margin:0;padding-left:18px;line-height:1.8}
 
     .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-    .card{background:#fff4f5;border:1px solid #ffd7dc;border-radius:10px;padding:12px}
+    .card{
+      background:#fff4f5;border:1px solid #ffd7dc;border-radius:10px;padding:12px;
+      transition:transform .2s ease, box-shadow .2s ease
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:0 10px 16px rgba(225,29,46,.12)}
 
     .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
-    .gallery img{width:100%;border-radius:10px;border:2px solid var(--red);object-fit:cover;aspect-ratio:4/3}
+    .gallery img{
+      width:100%;border-radius:10px;border:2px solid var(--red);object-fit:cover;aspect-ratio:4/3;
+      transition:transform .25s ease
+    }
+    .gallery img:hover{transform:scale(1.03)}
 
     .cta{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
     .btn{background:var(--red);color:#fff;padding:12px 16px;border-radius:10px;font-weight:800}
     .btn.secondary{background:#fff;color:#111;border:2px solid #111}
 
+    /* Google map wrapper */
+    .mapwrap{border-radius:12px;overflow:hidden;border:3px solid var(--red)}
+
     footer{background:#111;color:#fff;text-align:center;padding:18px;margin-top:26px;border-top:5px solid var(--red)}
 
+    /* Floating action buttons */
+    .fab{
+      position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9999
+    }
+    .fab a{
+      display:inline-flex;align-items:center;gap:8px;padding:12px 14px;border-radius:999px;
+      color:#fff;background:var(--red);box-shadow:0 10px 16px rgba(0,0,0,.18);font-weight:800
+    }
+    .fab a.whatsapp{background:#22c55e}
+    .fab a:hover{filter:brightness(1.05);transform:translateY(-1px)}
     @media (max-width:900px){ .hero{grid-template-columns:1fr} }
   </style>
 </head>
@@ -60,6 +107,7 @@
     <a href="#about">About</a>
     <a href="#services">Services</a>
     <a href="#fleet">Gallery</a>
+    <a href="#map">Map</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -70,13 +118,13 @@
       <h2 style="margin:0 0 6px;">Book your ride in seconds.</h2>
       <p>24/7 taxi dispatch for Sonoma County. Clean vehicles, pro drivers, upfront pricing and text updates.</p>
       <div>
-        <span class="badge">Online booking</span>
-        <span class="badge">Airport runs</span>
-        <span class="badge">Local & long distance</span>
+        <span class="badge taxi">🚕 Online booking</span>
+        <span class="badge">✈️ Airport runs</span>
+        <span class="badge">🧭 Local & long distance</span>
       </div>
       <div class="cta">
         <a class="btn" href="tel:+14323280330">Call Now: +1 (432) 328-0330</a>
-        <a class="btn secondary" href="mailto:admin@loikuyfdr.shop">Email: admin@loikuyfdr.shop</a>
+        <a class="btn secondary" href="mailto:admin@loikuyfdr.shop">Email Us</a>
       </div>
     </div>
   </section>
@@ -94,7 +142,7 @@
   <section id="services" class="section">
     <h2>Services</h2>
     <div class="features">
-      <div class="card"><strong>On-Demand & Pre-Booked</strong><br/>Book instantly or schedule in advance via call or email.</div>
+      <div class="card"><strong>On-Demand & Pre-Booked</strong><br/>Book instantly or schedule in advance via call, email or WhatsApp.</div>
       <div class="card"><strong>Airport Transfers</strong><br/>SFO, OAK, STS — flight tracking & curbside pickup.</div>
       <div class="card"><strong>Cashless Payments</strong><br/>Cards & invoices available for business accounts.</div>
       <div class="card"><strong>Groups & Events</strong><br/>Point-to-point shuttles for concerts, wineries, and parties.</div>
@@ -109,6 +157,18 @@
       <img src="https://images.unsplash.com/photo-1593465678160-f99a8371fcf6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="City ride">
       <img src="https://images.unsplash.com/photo-1630717285906-29364ffacea0?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Driver wheel">
       <img src="https://images.unsplash.com/photo-1605794978644-f0b340b2785a?q=80&w=1371&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Red car">
+    </div>
+  </section>
+
+  <!-- GOOGLE MAPS -->
+  <section id="map" class="section">
+    <h2>Google Map — Rohnert Park, CA</h2>
+    <div class="mapwrap">
+      <!-- Public Google Maps embed centered on Rohnert Park -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.613506658029!2d-122.704!3d38.3396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80844a1d1e6f2dbb%3A0x7b3d4d6f2d1f9f2f!2sRohnert%20Park%2C%20CA%2094928%2C%20USA!5e0!3m2!1sen!2sus!4v1736355555555"
+        width="100%" height="360" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 
@@ -130,6 +190,13 @@
       </div>
     </div>
   </section>
+
+  <!-- Floating Action Buttons -->
+  <div class="fab">
+    <a class="book" href="tel:+14323280330">📞 Book Now</a>
+    <a class="whatsapp" href="https://wa.me/14323280330?text=Hi%20Taxi%20Trio%20—%20I%20need%20a%20ride%20from..." target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="book" href="mailto:admin@loikuyfdr.shop?subject=Taxi%20Booking&body=Pickup%20location:%0ADropoff%20location:%0ADate%20%26%20time:%0APassengers:">✉️ Email Booking</a>
+  </div>
 
   <footer>
     <p>&copy; 2025 Taxi Trio LLC — Rohnert Park, CA</p>
